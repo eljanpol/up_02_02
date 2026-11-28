@@ -4,7 +4,7 @@ import os
 import tempfile
 import unittest
 
-from src.main import Reader
+from src.main import Reader    # pylint: disable=wrong-import-position
 
 
 class TestReader(unittest.TestCase):
