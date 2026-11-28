@@ -4,7 +4,7 @@ import os
 import tempfile
 import unittest
 
-from src.main import Reader
+from src.main import Reader    # pylint: disable=wrong-import-position
 
 
 class TestReader(unittest.TestCase):
@@ -12,7 +12,7 @@ class TestReader(unittest.TestCase):
 
     def setUp(self):
         """make temp folder for test files"""
-        self.folder = tempfile.TemporaryDirectory()
+        self.folder = tempfile.TemporaryDirectory()    # pylint: disable=consider-using-with
         self.path = os.path.join(self.folder.name, "test.csv")
 
     def tearDown(self):
