@@ -4,7 +4,7 @@ import os
 import tempfile
 import unittest
 
-from up_02_02.src.main import Reader
+from src.main import Reader
 
 
 class TestReader(unittest.TestCase):
@@ -12,8 +12,12 @@ class TestReader(unittest.TestCase):
 
     def setUp(self):
         """make temp folder for test files"""
-        folder_name = self.enterContext(tempfile.TemporaryDirectory())
-        self.path = os.path.join(folder_name, "test.csv")
+        self.folder = tempfile.TemporaryDirectory()    # pylint: disable=consider-using-with
+        self.path = os.path.join(self.folder.name, "test.csv")
+
+    def tearDown(self):
+        """remove temp folder"""
+        self.folder.cleanup()
 
     def write_file(self, text):
         """write text to test file"""
